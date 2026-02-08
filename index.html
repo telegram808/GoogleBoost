@@ -1,0 +1,313 @@
+<!doctype html>
+
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>GoogleBoost — Web App</title>
+  <meta name="description" content="GoogleBoost — автоматизация и продвижение бизнеса через Google Maps & Search" />  <!-- Basic PWA / Apple support -->  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico">  <!-- Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">  <!-- JSON-LD LocalBusiness (replace placeholders) -->  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "GoogleBoost",
+    "url": "https://your-domain.example",
+    "logo": "https://i.postimg.cc/Z520Fq7w/IMG-20260208-230139-893.jpg",
+    "telephone": "+998XXXXXXXXX",
+    "address": {"@type": "PostalAddress","addressLocality": "City","addressRegion": "Region"},
+    "sameAs": []
+  }
+  </script>  <style>
+    /* Updated modern Apple-like design (clean, airy, accessible) */
+    :root{
+      --bg:#f7f9fc; --surface:#ffffff; --muted:#6b7280; --text:#0b1220; --accent:#0a66ff; --accent-2:#0cc5a8; --glass:rgba(11,17,28,0.04);
+      --radius:14px; --container:1180px; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#fbfeff,#f3f7fb);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:var(--accent)}
+
+    .wrap{max-width:var(--container);margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;gap:18px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:14px}
+    .logo img{width:60px;height:60px;border-radius:12px;object-fit:cover;box-shadow:0 10px 30px rgba(16,24,40,0.06)}
+    .brand{font-weight:800;font-size:18px}
+    .tag{color:var(--muted);font-size:13px}
+
+    nav{margin-left:auto;display:flex;gap:14px;align-items:center}
+    .nav-link{padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:700}
+    .lang-switch{display:flex;gap:8px}
+    .lang-btn{background:transparent;border:1px solid transparent;padding:8px 10px;border-radius:10px;font-weight:700;color:var(--muted);cursor:pointer}
+    .lang-btn.active{background:linear-gradient(90deg,rgba(10,102,255,0.08),rgba(12,197,168,0.06));color:var(--text);border-color:rgba(10,102,255,0.08)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:40px 0}
+    .hero h1{font-size:44px;line-height:1.02;margin:0;font-weight:800}
+    .hero p{color:var(--muted);font-size:18px;margin:18px 0 0}
+    .cta-row{margin-top:26px;display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),#4f7dff);color:white;padding:12px 16px;border-radius:12px;font-weight:800;box-shadow:0 14px 40px rgba(10,66,170,0.08)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(11,17,28,0.06);font-weight:700}
+
+    .card-hero{background:var(--surface);border-radius:16px;padding:18px;box-shadow:0 18px 48px rgba(16,24,40,0.06);border:1px solid rgba(11,17,28,0.03)}
+    .stat{display:flex;gap:12px;align-items:center}
+
+    /* Grid features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+    .feature{background:var(--surface);border-radius:12px;padding:18px;border:1px solid rgba(11,17,28,0.04);box-shadow:0 8px 30px rgba(11,17,28,0.04)}
+    .feature h4{margin:0 0 8px;font-size:16px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    .usecases{margin:18px 0;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(11,17,28,0.03)}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .chip{padding:8px 12px;border-radius:999px;background:linear-gradient(180deg,#f7f9fc,#fff);border:1px solid rgba(11,17,28,0.04);font-weight:700}
+
+    .grid-2{display:grid;grid-template-columns:1fr 420px;gap:20px;margin:28px 0}
+    #map{height:360px;border-radius:12px;border:1px solid rgba(11,17,28,0.04);background:linear-gradient(180deg,#eaf5ff,#f3fbff);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    .contact{background:var(--surface);border-radius:12px;padding:18px;border:1px solid rgba(11,17,28,0.04)}
+    .contact input, .contact textarea{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid rgba(11,17,28,0.06)}
+
+    footer{padding:36px 0;color:var(--muted);font-size:14px}
+
+    /* Mobile */
+    @media(max-width:1100px){.hero{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){.wrap{padding:18px}.features{grid-template-columns:1fr}.hero h1{font-size:28px} nav{display:none} .hero{gap:18px}}
+  </style></head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="logo">
+        <img id="logo-img" src="https://i.postimg.cc/Z520Fq7w/IMG-20260208-230139-893.jpg" alt="GoogleBoost">
+        <div>
+          <div class="brand" id="brand">GoogleBoost</div>
+          <div class="tag" id="tag">Автоматизация бизнеса · Google Maps · Local SEO</div>
+        </div>
+      </div><nav>
+    <a class="nav-link" href="#features" data-key="nav_features">Функции</a>
+    <a class="nav-link" href="#usecases" data-key="nav_usecases">Кейсы</a>
+    <a class="nav-link" href="#pricing" data-key="nav_pricing">Тарифы</a>
+    <div class="lang-switch" role="tablist" aria-label="language">
+      <button class="lang-btn" id="lang-ru" data-lang="ru">RU</button>
+      <button class="lang-btn" id="lang-uz" data-lang="uz">UZ</button>
+      <button class="lang-btn active" id="lang-en" data-lang="en">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1 id="heroTitle">Boost your local visibility with Google</h1>
+      <p id="heroDesc">We configure Google Maps & Search, automate reviews, lead routing and Telegram delivery — a ready solution for SMB.</p>
+      <div class="cta-row">
+        <a class="btn" id="ctaPrimary" href="#contact">Get free audit</a>
+        <a class="btn secondary" id="ctaSecondary" href="#pricing">See pricing</a>
+      </div>
+
+      <div style="display:flex;gap:18px;margin-top:30px;align-items:center">
+        <div class="card-hero">
+          <div class="stat"><div style="font-weight:800" id="stat1">+120%</div><div class="muted">visibility in search</div></div>
+          <div class="stat" style="margin-top:10px"><div style="font-weight:800" id="stat2">5K+</div><div class="muted">leads / month (example)</div></div>
+        </div>
+        <div style="color:var(--muted);font-size:13px">Integration • Monitoring • Reports</div>
+      </div>
+    </div>
+
+    <div class="card-hero">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:800" id="quickStartTitle">Quick start</div>
+            <div class="muted" id="quickStartSubtitle">Setup and launch in 7 days</div>
+          </div>
+          <div style="background:linear-gradient(90deg,var(--accent),#4f7dff);padding:8px 12px;border-radius:10px;color:white;font-weight:800">Order</div>
+        </div>
+
+        <div style="font-weight:700">Overview</div>
+        <div class="muted" id="overview">Cards, automation, schema.org and Telegram integration.</div>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:64px;height:44px;border-radius:10px;background:linear-gradient(90deg,#eaf5ff,#ffffff);display:flex;align-items:center;justify-content:center;font-weight:800">📍</div>
+          <div>
+            <div style="font-weight:800">Google Maps</div>
+            <div class="muted" id="mapsText">Pins, routes and local promos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="feature">
+      <h4 data-key="f_maps">Google Maps Integration</h4>
+      <p data-key="f_maps_p">Add maps, markers, routes and local optimization.</p>
+    </div>
+    <div class="feature">
+      <h4 data-key="f_seo">Local SEO & Search</h4>
+      <p data-key="f_seo_p">schema.org, optimized cards and local keywords.</p>
+    </div>
+    <div class="feature">
+      <h4 data-key="f_reviews">Reviews Automation</h4>
+      <p data-key="f_reviews_p">Collect reviews, auto response and reputation analytics.</p>
+    </div>
+    <div class="feature">
+      <h4 data-key="f_telegram">Leads to Telegram</h4>
+      <p data-key="f_telegram_p">Send forms to Telegram — instant notifications for managers.</p>
+    </div>
+    <div class="feature">
+      <h4 data-key="f_analytics">Web App Analytics</h4>
+      <p data-key="f_analytics_p">Dashboard with metrics, reports and recommendations.</p>
+    </div>
+    <div class="feature">
+      <h4 data-key="f_speed">Mobile Performance</h4>
+      <p data-key="f_speed_p">Core Web Vitals friendly — fast and responsive.</p>
+    </div>
+  </section>
+
+  <section id="usecases" class="usecases">
+    <strong data-key="who">Who it’s for</strong>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div class="grid-2">
+    <div id="map">Google Map placeholder — add Maps API & initMap</div>
+
+    <aside class="contact">
+      <h3 data-key="contact_demo">Request demo</h3>
+      <form id="contact-form">
+        <input name="name" placeholder="Name" required />
+        <input name="phone" placeholder="Phone / Telegram" required />
+        <textarea name="message" placeholder="Briefly describe task" rows="4"></textarea>
+        <button class="btn" type="submit" id="sendBtn">Send request</button>
+      </form>
+      <div class="muted" style="margin-top:10px">Or message on Telegram: <strong>@shox_officials</strong></div>
+    </aside>
+  </div>
+
+  <section id="pricing" style="margin:40px 0;padding:28px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(11,17,28,0.03)">
+    <h3 data-key="pricing">Pricing</h3>
+    <p class="muted" data-key="pricing_sub">Example plans — custom setup and free audit.</p>
+    <div style="display:flex;gap:18px;margin-top:18px;flex-wrap:wrap">
+      <div style="min-width:220px;background:var(--surface);padding:18px;border-radius:12px;border:1px solid rgba(11,17,28,0.04)">
+        <div style="font-weight:800">Starter</div>
+        <div class="muted">For local businesses</div>
+        <div style="font-weight:800;margin-top:8px">$199</div>
+      </div>
+      <div style="min-width:220px;background:var(--surface);padding:18px;border-radius:12px;border:1px solid rgba(11,17,28,0.04)">
+        <div style="font-weight:800">Professional</div>
+        <div class="muted">Full package</div>
+        <div style="font-weight:800;margin-top:8px">$499</div>
+      </div>
+      <div style="min-width:220px;background:var(--surface);padding:18px;border-radius:12px;border:1px solid rgba(11,17,28,0.04)">
+        <div style="font-weight:800">Enterprise</div>
+        <div class="muted">For chains & franchises</div>
+        <div style="font-weight:800;margin-top:8px">Contact us</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> GoogleBoost — All rights reserved • <a href="#contact">Contact</a>
+</footer>
+
+  </div>  <script>
+    // Multilingual content: ru, uz, en
+    const TRANSLATIONS = {
+      en:{
+        nav_features: 'Features', nav_usecases: 'Use cases', nav_pricing: 'Pricing',
+        heroTitle: 'Boost your local visibility with Google', heroDesc: 'We configure Google Maps & Search, automate reviews, lead routing and Telegram delivery — a ready solution for SMB.',
+        cta_audit: 'Get free audit', cta_pricing: 'See pricing', quickStartTitle: 'Quick start', quickStartSubtitle: 'Setup and launch in 7 days', overview: 'Cards, automation, schema.org and Telegram integration.', mapsText: 'Pins, routes and local promos.',
+        f_maps: 'Google Maps Integration', f_maps_p: 'Add maps, markers, routes and local optimization.', f_seo: 'Local SEO & Search', f_seo_p: 'schema.org, optimized cards and local keywords.',
+        f_reviews: 'Reviews Automation', f_reviews_p: 'Collect reviews, auto response and reputation analytics.', f_telegram: 'Leads to Telegram', f_telegram_p: 'Send forms to Telegram — instant notifications for managers.', f_analytics: 'Web App Analytics', f_analytics_p: 'Dashboard with metrics, reports and recommendations.', f_speed: 'Mobile Performance', f_speed_p: 'Core Web Vitals friendly — fast and responsive.',
+        who: 'Who it’s for', contact_demo: 'Request demo', pricing: 'Pricing', pricing_sub: 'Example plans — custom setup and free audit.'
+      },
+      ru:{
+        nav_features: 'Функции', nav_usecases: 'Кейсы', nav_pricing: 'Тарифы',
+        heroTitle: 'Увеличьте трафик и продажи через Google', heroDesc: 'Мы настраиваем Google Maps и Search, автоматизируем отзывы, лидогенерацию и отправку в Telegram — решение для малого бизнеса.',
+        cta_audit: 'Получить бесплатный аудит', cta_pricing: 'Смотреть тарифы', quickStartTitle: 'Быстрый старт', quickStartSubtitle: 'Запуск за 7 дней', overview: 'Карточки, автоматизация, schema.org и интеграция с Telegram.', mapsText: 'Метки, маршруты и локальные акции.',
+        f_maps: 'Интеграция Google Maps', f_maps_p: 'Карта, метки, маршруты и оптимизация локаций.', f_seo: 'Local SEO и Поиск', f_seo_p: 'schema.org, оптимизация карточек и локальные ключи.',
+        f_reviews: 'Автоматизация отзывов', f_reviews_p: 'Сбор отзывов, автоответы и аналитика репутации.', f_telegram: 'Лиды в Telegram', f_telegram_p: 'Формы отправляются в Telegram — мгновенные уведомления.', f_analytics: 'Аналитика', f_analytics_p: 'Панель с метриками, отчётами и рекомендациями.', f_speed: 'Скорость на мобильных', f_speed_p: 'Оптимизация для Core Web Vitals — быстро и адаптивно.',
+        who: 'Кому подходит', contact_demo: 'Запросить демо', pricing: 'Тарифы', pricing_sub: 'Примеры тарифов — настройка и бесплатный аудит.'
+      },
+      uz:{
+        nav_features: 'Funktsiyalar', nav_usecases: 'Ish holatlari', nav_pricing: 'Narxlar',
+        heroTitle: 'Google orqali ko‘rinishingizni oshiring', heroDesc: 'Biz Google Maps va Search’ni sozlaymiz, sharhlar va leadlarni avtomatlashtiramiz, Telegramga yuboramiz — kichik biznes uchun yechim.',
+        cta_audit: 'Bepul audit olish', cta_pricing: 'Narxlarni ko‘rish', quickStartTitle: 'Tez boshlash', quickStartSubtitle: '7 kunda ishga tushirish', overview: 'Karta, avtomatlashtirish, schema.org va Telegram integratsiyasi.', mapsText: 'Belgilashlar, marshrutlar va mahalliy aksiyalar.',
+        f_maps: 'Google Maps integratsiyasi', f_maps_p: 'Karta, markerlar, marshrutlar va lokal optimallashtirish.', f_seo: 'Local SEO va Search', f_seo_p: 'schema.org, kartochkalarni optimallashtirish va lokal kalitlar.',
+        f_reviews: 'Sharhlarni avtomatlashtirish', f_reviews_p: 'Sharhlarni yig‘ish, avtomatik javoblar va obro‘ tahlili.', f_telegram: 'Telegramga leadlar', f_telegram_p: 'Formalarni Telegramga yuborish — tezkor bildirishnomalar.', f_analytics: 'Analitika', f_analytics_p: 'Metriкalar, hisobotlar va tavsiyalar.', f_speed: 'Mobil tezlik', f_speed_p: 'Core Web Vitals standartlariga mos — tez va moslashuvchan.',
+        who: 'Kimlar uchun', contact_demo: 'Demo so‘rash', pricing: 'Narxlar', pricing_sub: 'Misol tariflar — sozlash va bepul audit.'
+      }
+    };
+
+    // Usecases list
+    const USECASES = [
+      'Clothing stores','Cafes & Restaurants','Auto services','Clinics','Fitness clubs','Beauty salons','Mini-markets','Food delivery','And more'
+    ];
+
+    // Initialize language (persist in localStorage)
+    const DEFAULT_LANG = localStorage.getItem('gb_lang') || 'ru';
+    function setLanguage(lang){
+      localStorage.setItem('gb_lang', lang);
+      // update language buttons
+      document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.dataset.lang===lang));
+      const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+      // Replace text nodes by data-key or ids
+      document.querySelectorAll('[data-key]').forEach(el=>{ const key = el.dataset.key; if(t[key]) el.textContent = t[key]; });
+      // Id-based replacements for more control
+      if(document.getElementById('heroTitle')) document.getElementById('heroTitle').textContent = t.heroTitle;
+      if(document.getElementById('heroDesc')) document.getElementById('heroDesc').textContent = t.heroDesc;
+      if(document.getElementById('ctaPrimary')) document.getElementById('ctaPrimary').textContent = t.cta_audit;
+      if(document.getElementById('ctaSecondary')) document.getElementById('ctaSecondary').textContent = t.cta_pricing;
+      if(document.getElementById('quickStartTitle')) document.getElementById('quickStartTitle').textContent = t.quickStartTitle;
+      if(document.getElementById('quickStartSubtitle')) document.getElementById('quickStartSubtitle').textContent = t.quickStartSubtitle;
+      if(document.getElementById('overview')) document.getElementById('overview').textContent = t.overview;
+      if(document.getElementById('mapsText')) document.getElementById('mapsText').textContent = t.mapsText;
+      if(document.getElementById('brand')) document.getElementById('brand').textContent = 'GoogleBoost';
+      if(document.getElementById('tag')) document.getElementById('tag').textContent = {'ru': 'Автоматизация бизнеса · Google Maps · Local SEO', 'uz': 'Biznesni avtomatlashtirish · Google Maps · Local SEO', 'en':'Business automation · Google Maps · Local SEO'}[lang];
+
+      // Update nav links that don't have data-key attribute
+      document.querySelectorAll('.nav-link').forEach(a=>{ const key = a.dataset.key; if(key && t[key]) a.textContent = t[key]; });
+
+      // Usecases
+      const chips = document.getElementById('chips'); chips.innerHTML = '';
+      const localizedUsecases = {
+        ru: ['Магазины одежды','Кафе и рестораны','Автосервисы','Клиники','Фитнес-клубы','Салоны красоты','Мини-маркеты','Доставка еды','...и другие'],
+        uz: ["Kiyim do'konlari","Kafe va restoranlar","Avtoservislar","Klinikalar","Fitnes klublar","Go'zallik salonlari","Mini-marketlar","Ovqat yetkazib berish","boshqalar"],
+        en: USECASES
+      }[lang] || USECASES;
+      localizedUsecases.forEach(c=>{ const d = document.createElement('div'); d.className='chip'; d.textContent = c; chips.appendChild(d); });
+    }
+
+    // Attach language buttons
+    document.querySelectorAll('.lang-btn').forEach(b=> b.addEventListener('click', ()=> setLanguage(b.dataset.lang)));
+    setLanguage(DEFAULT_LANG);
+
+    // Contact form -> send to Telegram (replace webhook)
+    document.getElementById('contact-form').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const f = e.target; const data = {name:f.name.value, phone:f.phone.value, message:f.message.value, lang: localStorage.getItem('gb_lang') || 'ru'};
+      const TELEGRAM_WEBHOOK_URL = 'https://your-server.example.com/send-to-telegram'; // <-- change
+      const sendBtn = document.getElementById('sendBtn'); sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+      try{
+        const res = await fetch(TELEGRAM_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        if(res.ok){ alert((localStorage.getItem('gb_lang')==='ru')? 'Спасибо! Мы свяжемся с вами.' : (localStorage.getItem('gb_lang')==='uz')? 'Rahmat! Siz bilan bog‘lanamiz.' : 'Thanks! We will contact you.'); f.reset(); }
+        else alert('Error: unable to send.');
+      }catch(err){ console.error(err); alert('Network error.'); }
+      sendBtn.disabled = false; sendBtn.textContent = TRANSLATIONS[localStorage.getItem('gb_lang') || 'ru'].cta_audit || 'Send';
+    });
+
+    // Register simple service worker for PWA (sw.js must be created on server)
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('/sw.js').then(()=>console.log('SW registered')).catch(()=>console.log('SW failed'));
+    }
+
+    // Developer notes: Google Maps API integration (add script with key & initMap), add server endpoint for Telegram that forwards to Bot API.
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script></body>
+</html>
